@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1f3b">
+<title>VANTERA | China Sourcing & Trade</title>
+<style>
+:root{--navy:#0b1f3b;--gold:#c9a86a;--cream:#f8f5ee;--ink:#172338;--muted:#687386;--line:#e5e8ee;--white:#fff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:var(--ink);font-family:Arial,"Noto Sans Arabic",sans-serif;line-height:1.65}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #06152b22}
+.nav{max-width:1100px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px;color:var(--gold);direction:ltr}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#eee;text-align:center}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button,.lang{border:1px solid #ffffff33;background:transparent;color:white;border-radius:10px;padding:8px 13px}
+nav button.active,nav button:hover{background:var(--gold);color:#101c2c;border-color:var(--gold)}
+main{max-width:1100px;margin:auto;padding:26px 20px 70px}
+.hero{background:linear-gradient(125deg,#0b1f3b,#183a5e);border-radius:24px;color:white;padding:52px 38px;position:relative;overflow:hidden}
+.hero:after{content:"V";position:absolute;left:7%;top:-80px;font-size:330px;font-weight:900;color:#ffffff09}
+.eyebrow{color:var(--gold);font-weight:bold;letter-spacing:2px;direction:ltr;text-align:right}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.2;margin:12px 0}
+.hero p{max-width:620px;color:#e1e8f0;font-size:17px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.btn{border:0;border-radius:11px;padding:12px 19px;font-weight:700;background:var(--gold);color:#172338}
+.btn.secondary{background:transparent;border:1px solid #ffffff66;color:white}
+.btn.navy{background:var(--navy);color:white}.btn.light{background:#eef1f5;color:var(--navy)}
+.section{margin-top:38px}.section h2{font-size:25px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .ico{font-size:25px;color:var(--gold)}
+.card h3{margin:8px 0 5px}.card p{color:var(--muted);font-size:14px;margin:0}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 25px #10233b08}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+label{font-weight:700;font-size:14px}
+input,select,textarea{width:100%;border:1px solid #d9dee7;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#b38c4e;box-shadow:0 0 0 3px #c9a86a22}
+textarea{min-height:100px;resize:vertical}
+.note{font-size:12px;color:var(--muted)}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stat{background:#f5f7fa;border-radius:12px;padding:15px}.stat b{font-size:26px;display:block;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:650px}th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f5f7fa}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.tag{display:inline-block;border-radius:20px;background:#edf3f8;color:#24415f;padding:3px 9px;font-size:12px}
+footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}footer b{color:var(--gold)}
+.toast{position:fixed;bottom:18px;left:18px;right:18px;max-width:500px;margin:auto;background:#143a2d;color:white;padding:14px 18px;border-radius:12px;display:none;z-index:20}
+.langrow{display:flex;gap:6px}.lang{padding:6px 9px;font-size:12px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding:35px 22px}.nav{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}main{padding:18px 13px 50px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<div class="logo">VANTERA<small>CHINA SOURCING & TRADE</small></div>
+<nav>
+<button class="active" data-page="home">الرئيسية</button>
+<button data-page="request">طلب توريد</button>
+<button data-page="services">خدماتنا</button>
+<button data-page="admin">لوحة الإدارة</button>
+</nav>
+<div class="langrow"><button class="lang" data-lang="ar">AR</button><button class="lang" data-lang="en">EN</button><button class="lang" data-lang="zh">中文</button></div>
+</div></header>
+<main>
+<section id="home" class="page">
+<div class="hero">
+<div class="eyebrow">SAUDI ARABIA · GCC · CHINA</div>
+<h1>جسرك إلى الموردين<br>في الصين.</h1>
+<p>نساعد التجار والشركات والأفراد في البحث عن المنتجات والمصانع الصينية، ومقارنة عروض الأسعار وتنسيق العينات ومتابعة طلبات التوريد.</p>
+<div class="actions"><button class="btn" data-go="request">ابدأ طلب التوريد</button><button class="btn secondary" data-go="services">اكتشف خدماتنا</button></div>
+</div>
+<div class="section"><h2>كيف نساعدك؟</h2><p class="sub">من فكرة المنتج إلى خيارات توريد واضحة ومدروسة.</p>
+<div class="cards">
+<div class="card"><div class="ico">⌕</div><h3>البحث عن الموردين</h3><p>البحث عن مصانع وموردين وفق مواصفاتك واحتياجك.</p></div>
+<div class="card"><div class="ico">⇄</div><h3>مقارنة العروض</h3><p>جمع الأسعار والكميات الدنيا والمواصفات لمساعدتك على المقارنة.</p></div>
+<div class="card"><div class="ico">✓</div><h3>تنسيق الجودة</h3><p>تنسيق العينات وخدمات الفحص والمتابعة قبل الشحن.</p></div>
+</div></div>
+<div class="section"><h2>قطاعات التوريد</h2><div class="cards">
+<div class="card"><h3>الأقمشة والمنسوجات</h3><p>أقمشة الثياب والملابس والمنسوجات المنزلية.</p></div>
+<div class="card"><h3>الإلكترونيات والإكسسوارات</h3><p>منتجات وإكسسوارات متنوعة حسب الطلب.</p></div>
+<div class="card"><h3>السيارات والمنزل والصناعة</h3><p>منتجات السيارات والأدوات المنزلية والمنتجات الصناعية.</p></div>
+</div></div>
+</section>
+<section id="request" class="page hidden">
+<h2>طلب توريد جديد</h2><p class="sub">أخبرنا بالتفاصيل الأساسية. كلما كانت المواصفات أوضح، كان البحث أدق.</p>
+<form id="requestForm" class="panel">
+<div class="formgrid">
+<div class="field"><label>نوع المنتج *</label><select name="category" required><option value="">اختر التصنيف</option><option>الأقمشة والمنسوجات</option><option>الملابس والأحذية</option><option>الإلكترونيات</option><option>السيارات وقطع الغيار</option><option>الأدوات المنزلية</option><option>معدات ومنتجات صناعية</option><option>منتج آخر</option></select></div>
+<div class="field"><label>اسم المنتج *</label><input name="product" required placeholder="مثلاً: قماش ثياب شتوي"></div>
+<div class="field"><label>الكمية المطلوبة *</label><input name="quantity" required placeholder="مثلاً: 1000 متر أو 500 قطعة"></div>
+<div class="field"><label>الميزانية بالريال السعودي</label><input name="budget" type="number" min="0" placeholder="مثلاً: 15000"></div>
+<div class="field"><label>مستوى الجودة</label><select name="quality"><option>اقتصادية</option><option selected>جودة متوسطة</option><option>جودة ممتازة</option><option>حسب مواصفات محددة</option></select></div>
+<div class="field"><label>بلد التسليم *</label><select name="destination" required><option>السعودية</option><option>الإمارات</option><option>الكويت</option><option>قطر</option><option>البحرين</option><option>عُمان</option></select></div>
+<div class="field"><label>الاسم *</label><input name="customer" required></div>
+<div class="field"><label>رقم واتساب مع مفتاح الدولة *</label><input name="phone" required placeholder="+9665xxxxxxxx"></div>
+<div class="field full"><label>رابط المنتج أو تفاصيل إضافية</label><textarea name="notes" placeholder="الخامة، المقاس، اللون، الاستخدام، رابط أو أي تفاصيل أخرى..."></textarea></div>
+<div class="field full"><label>صور المنتج (اختياري)</label><input type="file" name="files" accept="image/*" multiple><div class="note">في هذه النسخة التجريبية لا يتم رفع الصور إلى خادم؛ أرفق روابط الصور أو تفاصيلها في الملاحظات.</div></div>
+</div>
+<div class="actions"><button class="btn navy" type="submit">إرسال طلب التوريد</button><span class="note">سيتم إرسال الطلب إلى قاعدة بيانات VANTERA المركزية.</span></div>
+</form>
+</section>
+<section id="services" class="page hidden">
+<h2>خدمات VANTERA</h2><p class="sub">خدمات تنسيق التوريد والبحث عن الموردين في الصين.</p>
+<div class="cards">
+<div class="card"><h3>01 — Supplier Sourcing</h3><p>البحث عن المصانع والموردين وفق مواصفات العميل.</p></div>
+<div class="card"><h3>02 — Quotation Comparison</h3><p>جمع عروض الأسعار ومقارنة الأسعار والكميات وشروط الطلب.</p></div>
+<div class="card"><h3>03 — Supplier Communication</h3><p>التواصل مع الموردين باللغة الصينية وتنسيق الاستفسارات.</p></div>
+<div class="card"><h3>04 — Samples Coordination</h3><p>تنسيق طلب العينات ومتابعة إرسالها.</p></div>
+<div class="card"><h3>05 — Quality Coordination</h3><p>ترتيب فحص مستقل للجودة عند الحاجة.</p></div>
+<div class="card"><h3>06 — Order & Shipping Follow-up</h3><p>متابعة الطلب والشحن بالتنسيق مع العميل والمورد.</p></div>
+</div>
+</section>
+<section id="admin" class="page hidden">
+<h2>لوحة إدارة VANTERA</h2><p class="sub">لوحة خاصة مرتبطة بقاعدة البيانات. سجّل الدخول بحساب الإدارة الذي تنشئه في Supabase.</p>
+<div id="adminLock" class="panel"><h3>دخول الإدارة</h3><div class="formgrid"><div class="field"><label>البريد الإلكتروني</label><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com"></div><div class="field"><label>كلمة المرور</label><input id="adminPass" type="password" autocomplete="current-password" placeholder="كلمة مرور الإدارة"></div></div><button class="btn navy" id="loginBtn" style="margin-top:12px">دخول</button><p class="note" id="connectionNote">يجب إعداد اتصال قاعدة البيانات أولاً.</p></div>
+<div id="adminArea" class="hidden">
+<div class="stats"><div class="stat">إجمالي الطلبات<b id="total">0</b></div><div class="stat">طلبات جديدة<b id="newCount">0</b></div><div class="stat">قيد المتابعة<b id="activeCount">0</b></div></div>
+<div class="actions"><button class="btn navy" id="exportBtn">تصدير CSV</button><button class="btn light" id="logoutBtn">تسجيل الخروج</button></div>
+<div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>رقم</th><th>العميل</th><th>المنتج</th><th>الكمية</th><th>الميزانية</th><th>التواصل</th><th>الحالة</th><th>تحديث</th></tr></thead><tbody id="orders"></tbody></table></div>
+</div>
+</section>
+</main>
+<footer><b>VANTERA</b><br>Your Sourcing Partner in China<br><small>Saudi Arabia · GCC · China</small></footer>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ضع رابط مشروع Supabase ومفتاح anon/public هنا بعد إنشاء المشروع.
+// لا تضع service_role key في هذا الملف مطلقاً.
+const SUPABASE_URL = 'https://sxjeelaxolfeciwltbow.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_j73_VrN1JokHQykhL9Yp8w_qpbZpxkK';
+const supabaseReady = window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_');
+const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let orders=[];
+function toast(msg){let t=$('#toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',4000)}
+function showPage(id){$$('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='admin')checkSession()}
+$$('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setConnectionNote(){if(!supabaseReady)$('#connectionNote').textContent='لم يتم ربط قاعدة البيانات بعد. أكمل خطوات ملف SETUP_AR.md ثم أضف رابط المشروع والمفتاح العام هنا.';else $('#connectionNote').textContent='اتصال قاعدة البيانات جاهز.'}
+setConnectionNote();
+$('#requestForm').addEventListener('submit',async e=>{
+ e.preventDefault(); if(!db){toast('الموقع لم يُربط بقاعدة البيانات بعد.');return}
+ const button=e.submitter;button.disabled=true;button.textContent='جارٍ إرسال الطلب…';
+ const f=Object.fromEntries(new FormData(e.target).entries());
+ const payload={category:f.category,product:f.product,quantity:f.quantity,budget:f.budget?Number(f.budget):null,quality:f.quality,destination:f.destination,customer:f.customer,phone:f.phone,notes:f.notes||'',status:'طلب جديد'};
+ const {error}=await db.from('requests').insert(payload);
+ button.disabled=false;button.textContent='إرسال طلب التوريد';
+ if(error){toast('تعذر إرسال الطلب. حاول مرة أخرى أو تواصل معنا.');console.error(error);return}
+ e.target.reset();toast('وصل طلبك بنجاح. سيتواصل معك فريق VANTERA.');showPage('home');
+});
+async function checkSession(){
+ if(!db){$('#adminLock').classList.remove('hidden');$('#adminArea').classList.add('hidden');return}
+ const {data:{session}}=await db.auth.getSession();
+ if(session){$('#adminLock').classList.add('hidden');$('#adminArea').classList.remove('hidden');await render()}else{$('#adminLock').classList.remove('hidden');$('#adminArea').classList.add('hidden')}
+}
+$('#loginBtn').addEventListener('click',async()=>{
+ if(!db){toast('أكمل إعداد Supabase أولاً.');return}
+ const email=$('#adminEmail').value.trim(),password=$('#adminPass').value;
+ if(!email||!password){toast('أدخل البريد الإلكتروني وكلمة المرور.');return}
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){toast('تعذر تسجيل الدخول. تأكد من بيانات الحساب وصلاحيات الإدارة.');return}
+ await checkSession();
+});
+async function render(){
+ const {data,error}=await db.from('requests').select('*').order('created_at',{ascending:false});
+ if(error){toast('تعذر تحميل الطلبات. تأكد أن حسابك مضاف كمدير.');console.error(error);return}
+ orders=data||[];
+ $('#total').textContent=orders.length;$('#newCount').textContent=orders.filter(x=>x.status==='طلب جديد').length;
+ $('#activeCount').textContent=orders.filter(x=>!['طلب جديد','مكتمل','مرفوض'].includes(x.status)).length;
+ $('#orders').innerHTML=orders.map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.customer)}<br><small>${esc(o.destination)}</small></td><td>${esc(o.product)}<br><small>${esc(o.category)}</small></td><td>${esc(o.quantity)}</td><td>${esc(o.budget??'—')}</td><td><a href="https://wa.me/${esc(String(o.phone||'').replace(/[^0-9]/g,''))}" target="_blank" rel="noopener">${esc(o.phone)}</a></td><td><span class="tag">${esc(o.status)}</span></td><td><select data-id="${esc(o.id)}" class="status"><option ${o.status==='طلب جديد'?'selected':''}>طلب جديد</option><option ${o.status==='قيد البحث'?'selected':''}>قيد البحث</option><option ${o.status==='تم العثور على موردين'?'selected':''}>تم العثور على موردين</option><option ${o.status==='عرض سعر مرسل'?'selected':''}>عرض سعر مرسل</option><option ${o.status==='مكتمل'?'selected':''}>مكتمل</option><option ${o.status==='مرفوض'?'selected':''}>مرفوض</option></select></td></tr>`).join('');
+ $$('.status').forEach(el=>el.addEventListener('change',async e=>{const {error}=await db.from('requests').update({status:e.target.value}).eq('id',e.target.dataset.id);if(error)toast('تعذر تحديث الحالة.');else await render()}));
+}
+$('#logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();$('#adminArea').classList.add('hidden');$('#adminLock').classList.remove('hidden');$('#adminPass').value=''});
+$('#exportBtn').addEventListener('click',()=>{let cols=['id','created_at','customer','phone','category','product','quantity','budget','quality','destination','notes','status'];let csv='\uFEFF'+[cols.join(','),...orders.map(o=>cols.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='vantera-orders.csv';a.click();URL.revokeObjectURL(a.href)});
+$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>toast('تفعيل اللغات الثلاث سيكون في مرحلة تطوير الواجهة التالية.')));
+</script>
+</body></html>
