@@ -9,7 +9,7 @@ create index if not exists request_messages_request_created_idx on public.reques
 create table if not exists public.request_files (
  id uuid primary key default gen_random_uuid(), request_id uuid not null references public.requests(id) on delete cascade,
  message_id uuid references public.request_messages(id) on delete set null, storage_path text not null, file_name text not null,
- mime_type text, file_size bigint, file_kind text not null default 'attachment' check (file_kind in ('sample','invoice','quotation','inspection','shipping','attachment')),
+ mime_type text, file_size bigint, customer_url text, file_kind text not null default 'attachment' check (file_kind in ('sample','invoice','quotation','inspection','shipping','attachment')),
  created_at timestamptz not null default now(), uploaded_by uuid references auth.users(id)
 );
 create index if not exists request_files_request_created_idx on public.request_files(request_id,created_at);
@@ -62,7 +62,7 @@ begin
  'request',jsonb_build_object('id',r.id,'created_at',r.created_at,'category',r.category,'product',r.product,'quantity',r.quantity,'quality',r.quality,'destination',r.destination,'status',r.status,'notes',r.notes),
  'messages',coalesce((select jsonb_agg(jsonb_build_object('id',m.id,'sender_role',m.sender_role,'body',m.body,'created_at',m.created_at) order by m.created_at) from public.request_messages m where m.request_id=r.id),'[]'::jsonb),
  'quotes',coalesce((select jsonb_agg(jsonb_build_object('id',q.id,'supplier_name',q.supplier_name,'supplier_url',q.supplier_url,'product_description',q.product_description,'unit_price',q.unit_price,'currency',q.currency,'moq',q.moq,'lead_time',q.lead_time,'shipping_cost',q.shipping_cost,'notes',q.notes,'created_at',q.created_at) order by q.created_at) from public.request_quotes q where q.request_id=r.id),'[]'::jsonb),
- 'events',coalesce((select jsonb_agg(jsonb_build_object('id',e.id,'event_type',e.event_type,'status',e.status,'note',e.note,'created_at',e.created_at) order by e.created_at) from public.request_events e where e.request_id=r.id),'[]'::jsonb));
+ 'files',coalesce((select jsonb_agg(jsonb_build_object('id',f.id,'file_name',f.file_name,'file_kind',f.file_kind,'customer_url',f.customer_url,'created_at',f.created_at) order by f.created_at desc) from public.request_files f where f.request_id=r.id and f.customer_url is not null),'[]'::jsonb),'events',coalesce((select jsonb_agg(jsonb_build_object('id',e.id,'event_type',e.event_type,'status',e.status,'note',e.note,'created_at',e.created_at) order by e.created_at) from public.request_events e where e.request_id=r.id),'[]'::jsonb));
 end; $$;
 create or replace function public.send_customer_request_message(p_token text,p_body text)
 returns jsonb language plpgsql security definer set search_path=public,extensions as $$
