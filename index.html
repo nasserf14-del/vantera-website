@@ -240,7 +240,7 @@ function openCatalog(category){
  }));
  showPage('catalog');
 }
-$('.category-card').forEach(card=>card.addEventListener('click',()=>openCatalog(card.dataset.category)));
+$$('.category-card').forEach(card=>card.addEventListener('click',()=>openCatalog(card.dataset.category)));
 
 
 let groupItemCount=0;
@@ -259,12 +259,12 @@ function addGroupItem(){
  row.querySelector('.remove-item').addEventListener('click',()=>{row.remove();renumberGroupItems()});
  $('#groupItems').appendChild(row);renumberGroupItems();
 }
-function renumberGroupItems(){$('#groupItems .item-row').forEach((row,i)=>row.querySelector('.item-row-head span').textContent='المنتج '+(i+1))}
+function renumberGroupItems(){$$('#groupItems .item-row').forEach((row,i)=>row.querySelector('.item-row-head span').textContent='المنتج '+(i+1))}
 $('#addGroupItem').addEventListener('click',addGroupItem);
 addGroupItem();
 $('#groupForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!db){toast('الموقع لم يُربط بقاعدة البيانات بعد.');return}
- const rows=$('#groupItems .item-row');
+ const rows=$$('#groupItems .item-row');
  if(!rows.length){toast('أضف منتجًا واحدًا على الأقل.');return}
  const items=rows.map(row=>({store:row.querySelector('.item-store').value,link:row.querySelector('.item-link').value.trim(),name:row.querySelector('.item-name').value.trim(),quantity:Number(row.querySelector('.item-qty').value),size:row.querySelector('.item-size').value.trim(),color:row.querySelector('.item-color').value.trim(),specs:row.querySelector('.item-specs').value.trim()}));
  if(items.some(x=>!x.link||!x.quantity||x.quantity<1)){toast('تأكد من رابط وكمية كل منتج.');return}
