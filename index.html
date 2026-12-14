@@ -286,6 +286,6 @@ $('#groupForm').addEventListener('submit',async e=>{
  if(error){toast('تعذر إرسال الطلب. حاول مرة أخرى أو تواصل معنا.');console.error(error);return}
  e.target.reset();$('#groupItems').innerHTML='';groupItemCount=0;addGroupItem();toast('وصل طلب التسوق بنجاح. سيتواصل معك فريق VANTERA.');showPage('home');
 });
-$('[data-lang]').forEach(b=>b.addEventListener('click',()=>toast('تفعيل اللغات الثلاث سيكون في مرحلة تطوير الواجهة التالية.')));
+// Language switching is handled by workspace.js.
 </script>
 <script src="workspace.js"></script>\n</body></html>
