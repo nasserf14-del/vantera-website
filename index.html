@@ -107,7 +107,7 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 <div class="actions"><button class="btn navy" data-go="group">الانتقال إلى طلب التسوق</button><button class="btn light" data-go="home">رجوع للأقسام</button></div>
 <div id="catalogGrid" class="catalog-grid"></div>
 </section>
-<section id="contact" class="page hidden"><h2>تواصل معنا</h2><p class="sub">يسعدنا مساعدتك في اختيار المنتجات وتجهيز طلبك.</p><div class="panel"><h3>البريد الإلكتروني</h3><p><a href="mailto:nasser579f@gmail.com">nasser579f@gmail.com</a></p><p class="note">سيتم إضافة رقم التواصل الإضافي بعد تزويدنا بالرقم الكامل.</p></div></section>
+<section id="contact" class="page hidden"><h2>تواصل معنا</h2><p class="sub">يسعدنا مساعدتك في اختيار المنتجات وتجهيز طلبك.</p><div class="panel"><h3>البريد الإلكتروني</h3><p><a href="mailto:nasser579f@gmail.com">nasser579f@gmail.com</a></p><p><a href="https://wa.me/966502725738" target="_blank" rel="noopener">واتساب: +966 50 272 5738</a></p><p class="note">رقم سعودي للتواصل عبر واتساب.</p></div></section>
 <section id="request" class="page hidden">
 <h2>طلب توريد جديد</h2><p class="sub">أخبرنا بالتفاصيل الأساسية. كلما كانت المواصفات أوضح، كان البحث أدق.</p>
 <form id="requestForm" class="panel">
@@ -164,7 +164,7 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 </div>
 </section>
 </main>
-<footer><b>VANTERA</b><br>Your Sourcing Partner in China<br><small>Saudi Arabia · GCC · China</small><br><a style="color:white" href="mailto:nasser579f@gmail.com">تواصل معنا: nasser579f@gmail.com</a></footer>
+<footer><b>VANTERA</b><br>Your Sourcing Partner in China<br><small>Saudi Arabia · GCC · China</small><br><a style="color:white" href="mailto:nasser579f@gmail.com">البريد: nasser579f@gmail.com</a><br><a style="color:white" href="https://wa.me/966502725738" target="_blank" rel="noopener">واتساب: +966 50 272 5738</a></footer>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -272,7 +272,8 @@ $('#groupForm').addEventListener('submit',async e=>{
  const f=Object.fromEntries(new FormData(e.target).entries());
  const itemDetails=items.map((x,i)=>[
   (i+1)+'. '+(x.name||'منتج من تاباو'),
-  'المتجر: '+x.store,\n  'الرابط: '+x.link,
+  'المتجر: '+x.store,
+  'الرابط: '+x.link,
   'الكمية: '+x.quantity,
   'المقاس: '+(x.size||'غير محدد'),
   'اللون: '+(x.color||'غير محدد'),
