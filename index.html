@@ -52,6 +52,13 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 .category-card img{display:block;width:100%;height:165px;object-fit:cover;background:#e9edf2}
 .category-card span{display:block;padding:12px 14px;font-weight:700}
 .item-list{display:grid;gap:12px;margin:12px 0}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.catalog-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.catalog-card img{width:100%;height:145px;object-fit:cover;display:block}
+.catalog-info{padding:11px}.catalog-info h3{font-size:15px;margin:0 0 7px}
+.catalog-info p{font-size:12px;color:var(--muted);margin:0 0 10px}
+.catalog-info button{width:100%;padding:9px;border:0;border-radius:8px;background:var(--navy);color:white;font-weight:bold}
+@media(max-width:760px){.catalog-grid{grid-template-columns:repeat(2,1fr);gap:9px}.catalog-card img{height:115px}}
 .item-row{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fbfcfd}
 .item-row-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:700}
 .remove-item{border:1px solid #e8caca;background:#fff5f5;color:#a33;border-radius:8px;padding:5px 10px}
@@ -63,8 +70,10 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 <div class="logo">VANTERA<small>CHINA SOURCING & TRADE</small></div>
 <nav>
 <button class="active" data-page="home">الرئيسية</button>
-<button data-page="request">طلب توريد</button>\n<button data-page="group">تجميع تاباو</button>
+<button data-page="request">طلب توريد</button>
+<button data-page="group">تسوق من الصين</button>
 <button data-page="services">خدماتنا</button>
+<button data-page="contact">تواصل معنا</button>
 <button data-page="admin">لوحة الإدارة</button>
 </nav>
 <div class="langrow"><button class="lang" data-lang="ar">AR</button><button class="lang" data-lang="en">EN</button><button class="lang" data-lang="zh">中文</button></div>
@@ -83,16 +92,22 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 <div class="card"><div class="ico">⇄</div><h3>مقارنة العروض</h3><p>جمع الأسعار والكميات الدنيا والمواصفات لمساعدتك على المقارنة.</p></div>
 <div class="card"><div class="ico">✓</div><h3>تنسيق الجودة</h3><p>تنسيق العينات وخدمات الفحص والمتابعة قبل الشحن.</p></div>
 </div></div>
-<div class="section"><h2>تصفح المنتجات حسب القسم</h2><p class="sub">اختر القسم لمشاهدة طلب التوريد وإرسال مواصفات المنتج الذي تبحث عنه.</p>
+<div class="section"><h2>تصفح المنتجات حسب القسم</h2><p class="sub">اختر القسم لتصفح أمثلة المنتجات، ثم أضف ما يعجبك إلى طلب التسوق أو الصق رابطه من التطبيق.</p>
 <div class="category-grid">
 <button class="category-card" data-category="الإلكترونيات"><img loading="lazy" src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=800&q=80" alt="الإلكترونيات"><span>الإلكترونيات</span></button>
 <button class="category-card" data-category="الملابس والأحذية"><img loading="lazy" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="الملابس والأحذية"><span>الملابس والأحذية</span></button>
-<button class="category-card" data-category="الأقمشة والمنسوجات"><img loading="lazy" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80" alt="الأقمشة والمنسوجات"><span>الأقمشة والمنسوجات</span></button>
+<button class="category-card" data-category="الأقمشة والمنسوجات"><img loading="lazy" src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80" alt="الأقمشة والمنسوجات"><span>الأقمشة والمنسوجات</span></button>
 <button class="category-card" data-category="الأدوات المنزلية"><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="الأدوات المنزلية"><span>الأدوات المنزلية</span></button>
 <button class="category-card" data-category="السيارات وقطع الغيار"><img loading="lazy" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80" alt="السيارات وقطع الغيار"><span>السيارات وقطع الغيار</span></button>
 <button class="category-card" data-category="معدات ومنتجات صناعية"><img loading="lazy" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="معدات ومنتجات صناعية"><span>معدات ومنتجات صناعية</span></button>
 </div></div>
 </section>
+<section id="catalog" class="page hidden">
+<h2 id="catalogTitle">تصفح المنتجات</h2><p class="sub">صور وأمثلة إلهامية لتحديد النوع الذي تبحث عنه، وليست مخزونًا أو أسعارًا مؤكدة. أضف المنتج ثم الصق رابطه من التطبيق.</p>
+<div class="actions"><button class="btn navy" data-go="group">الانتقال إلى طلب التسوق</button><button class="btn light" data-go="home">رجوع للأقسام</button></div>
+<div id="catalogGrid" class="catalog-grid"></div>
+</section>
+<section id="contact" class="page hidden"><h2>تواصل معنا</h2><p class="sub">يسعدنا مساعدتك في اختيار المنتجات وتجهيز طلبك.</p><div class="panel"><h3>البريد الإلكتروني</h3><p><a href="mailto:nasser579f@gmail.com">nasser579f@gmail.com</a></p><p class="note">سيتم إضافة رقم التواصل الإضافي بعد تزويدنا بالرقم الكامل.</p></div></section>
 <section id="request" class="page hidden">
 <h2>طلب توريد جديد</h2><p class="sub">أخبرنا بالتفاصيل الأساسية. كلما كانت المواصفات أوضح، كان البحث أدق.</p>
 <form id="requestForm" class="panel">
@@ -112,7 +127,7 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 </form>
 </section>
 <section id="group" class="page hidden">
-<h2>تجميع مشتريات تاباو</h2><p class="sub">أرسل روابط المنتجات التي تريدها من Taobao، وأضف المقاسات والألوان والكميات لكل منتج. يمكنك إضافة أكثر من منتج في الطلب الواحد.</p>
+<h2>تسوق من الصين</h2><p class="sub">تسوّق من Taobao أو Pinduoduo، وانسخ روابط المنتجات التي أعجبتك إلى هنا. أضف عدة منتجات في طلب واحد وحدد خيارات كل منتج.</p>
 <form id="groupForm" class="panel">
 <div class="formgrid">
 <div class="field"><label>الاسم *</label><input name="customer" required></div>
@@ -120,7 +135,8 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 <div class="field"><label>بلد التسليم *</label><select name="destination" required><option>السعودية</option><option>الإمارات</option><option>الكويت</option><option>قطر</option><option>البحرين</option><option>عُمان</option></select></div>
 <div class="field"><label>ملاحظات عامة (اختياري)</label><input name="generalNotes" placeholder="أي تعليمات إضافية للطلب"></div>
 </div>
-<div class="section" style="margin-top:22px"><h3>المنتجات المطلوبة</h3><p class="note">ضع رابط كل منتج من تاباو، ثم حدّد المقاس واللون والكمية المطلوبة.</p>
+<div class="panel" style="margin-top:18px;background:#f8fafc"><h3>كيف تجمع روابط المنتجات؟</h3><ol><li>افتح تطبيق Taobao أو Pinduoduo وابحث عن المنتج.</li><li>افتح صفحة المنتج واختر اللون أو المقاس إذا كان متاحًا.</li><li>اضغط مشاركة ثم نسخ الرابط، وارجع إلى VANTERA.</li><li>اختر المتجر والصق الرابط، ثم اكتب الكمية والمقاس واللون.</li><li>أضف بقية المنتجات، وبعدها أرسل طلبك مرة واحدة.</li></ol><div class="actions"><a class="btn navy" href="https://www.taobao.com/" target="_blank" rel="noopener">فتح Taobao</a><a class="btn navy" href="https://www.pinduoduo.com/" target="_blank" rel="noopener">فتح Pinduoduo</a></div><p class="note">إذا لم يفتح الموقع التطبيق تلقائيًا، افتح التطبيق يدويًا وانسخ رابط المشاركة من صفحة المنتج.</p></div>
+<div class="section" style="margin-top:22px"><h3>المنتجات المطلوبة</h3><p class="note">الصق رابطًا مستقلًا لكل منتج، ثم حدد المقاس واللون والكمية.</p>
 <div id="groupItems" class="item-list"></div>
 <button class="btn light" type="button" id="addGroupItem">＋ إضافة منتج آخر</button>
 </div>
@@ -148,7 +164,7 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 </div>
 </section>
 </main>
-<footer><b>VANTERA</b><br>Your Sourcing Partner in China<br><small>Saudi Arabia · GCC · China</small></footer>
+<footer><b>VANTERA</b><br>Your Sourcing Partner in China<br><small>Saudi Arabia · GCC · China</small><br><a style="color:white" href="mailto:nasser579f@gmail.com">تواصل معنا: nasser579f@gmail.com</a></footer>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -201,7 +217,31 @@ async function render(){
 }
 $('#logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();$('#adminArea').classList.add('hidden');$('#adminLock').classList.remove('hidden');$('#adminPass').value=''});
 $('#exportBtn').addEventListener('click',()=>{let cols=['id','created_at','customer','phone','category','product','quantity','quality','destination','notes','status'];let csv='\uFEFF'+[cols.join(','),...orders.map(o=>cols.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='vantera-orders.csv';a.click();URL.revokeObjectURL(a.href)});
-$('.category-card').forEach(card=>card.addEventListener('click',()=>{const select=$('#requestForm select[name="category"]');select.value=card.dataset.category;showPage('request')}));
+
+const examples={
+'الإلكترونيات':[['سماعات','صوتيات وإكسسوارات','https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80'],['ساعات ذكية','أجهزة قابلة للارتداء','https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80'],['ملحقات الجوال','شواحن وحافظات','https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=700&q=80'],['أجهزة إلكترونية','أجهزة وتقنيات متنوعة','https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=700&q=80']],
+'الملابس والأحذية':[['ملابس يومية','تيشيرتات وقطع أساسية','https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80'],['أحذية رياضية','أحذية وموديلات متنوعة','https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80'],['حقائب','حقائب وإكسسوارات','https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80'],['ملابس شتوية','جاكيتات وملابس ثقيلة','https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=700&q=80']],
+'الأقمشة والمنسوجات':[['أقمشة قطنية','أقمشة للملابس والثياب','https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=700&q=80'],['أقمشة منقوشة','نقوش وألوان مختلفة','https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=700&q=80'],['أقمشة متنوعة','خامات وألوان متعددة','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80'],['منسوجات منزلية','مفارش وأقمشة منزلية','https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=700&q=80']],
+'الأدوات المنزلية':[['أدوات المطبخ','أدوات وتجهيزات المطبخ','https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80'],['ديكور المنزل','قطع ديكور وإضاءة','https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80'],['تنظيم وتخزين','حلول ترتيب المنزل','https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80'],['أثاث','أثاث وقطع منزلية','https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80']],
+'السيارات وقطع الغيار':[['إكسسوارات السيارات','إضافات وتجهيزات السيارة','https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80'],['إضاءة السيارات','مصابيح وإضاءة','https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80'],['قطع ومكونات','قطع ومستلزمات متنوعة','https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=700&q=80'],['أدوات صيانة','معدات وأدوات ورش','https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80']],
+'معدات ومنتجات صناعية':[['معدات الورش','أدوات ومعدات تشغيل','https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80'],['معدات كهربائية','مكونات وتجهيزات كهربائية','https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80'],['معدات المصانع','معدات إنتاج وتصنيع','https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=700&q=80'],['عدد وأدوات','أدوات صناعية متنوعة','https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=700&q=80']]
+};
+function openCatalog(category){
+ $('#catalogTitle').textContent='تصفح: '+category;
+ const grid=$('#catalogGrid');
+ grid.innerHTML=(examples[category]||[]).map((p,i)=>'<article class="catalog-card"><img loading="lazy" src="'+p[2]+'" alt="'+esc(p[0])+'"><div class="catalog-info"><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p><button type="button" data-pick="'+i+'">أضف إلى طلب التسوق</button></div></article>').join('');
+ grid.querySelectorAll('[data-pick]').forEach(btn=>btn.addEventListener('click',()=>{
+ const p=examples[category][Number(btn.dataset.pick)];
+ showPage('group');
+ const row=document.createElement('div');row.className='item-row';
+ row.innerHTML='<div class="item-row-head"><span>منتج من التصفح</span><button type="button" class="remove-item">حذف المنتج</button></div><div class="formgrid"><div class="field"><label>المتجر *</label><select class="item-store"><option>Taobao</option><option>Pinduoduo</option></select></div><div class="field full"><label>رابط المنتج من المتجر *</label><input type="url" class="item-link" required placeholder="الصق رابط المنتج من التطبيق"></div><div class="field"><label>اسم المنتج</label><input class="item-name" value="'+esc(p[0])+'"></div><div class="field"><label>الكمية *</label><input class="item-qty" type="number" min="1" value="1" required></div><div class="field"><label>المقاس</label><input class="item-size"></div><div class="field"><label>اللون</label><input class="item-color"></div><div class="field full"><label>مواصفات إضافية</label><textarea class="item-specs"></textarea></div></div>';
+ row.querySelector('.remove-item').addEventListener('click',()=>{row.remove();renumberGroupItems()});
+ $('#groupItems').appendChild(row);renumberGroupItems();toast('أضفنا نوع المنتج. الصق رابطه من Taobao أو Pinduoduo.');
+ }));
+ showPage('catalog');
+}
+$('.category-card').forEach(card=>card.addEventListener('click',()=>openCatalog(card.dataset.category)));
+
 
 let groupItemCount=0;
 function addGroupItem(){
@@ -209,7 +249,7 @@ function addGroupItem(){
  const row=document.createElement('div');row.className='item-row';row.dataset.itemId=String(id);
  row.innerHTML=`<div class="item-row-head"><span>المنتج ${id}</span><button type="button" class="remove-item">حذف المنتج</button></div>
  <div class="formgrid">
- <div class="field full"><label>رابط المنتج من تاباو *</label><input type="url" class="item-link" required placeholder="https://item.taobao.com/..."></div>
+ <div class="field"><label>المتجر *</label><select class="item-store"><option>Taobao</option><option>Pinduoduo</option></select></div><div class="field full"><label>رابط المنتج من المتجر *</label><input type="url" class="item-link" required placeholder="الصق رابط المنتج الذي نسخته من التطبيق"></div>
  <div class="field"><label>اسم المنتج (اختياري)</label><input class="item-name" placeholder="اسم أو وصف المنتج"></div>
  <div class="field"><label>الكمية *</label><input class="item-qty" required type="number" min="1" value="1"></div>
  <div class="field"><label>المقاس</label><input class="item-size" placeholder="مثلاً: L أو 42"></div>
@@ -226,24 +266,24 @@ $('#groupForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!db){toast('الموقع لم يُربط بقاعدة البيانات بعد.');return}
  const rows=$('#groupItems .item-row');
  if(!rows.length){toast('أضف منتجًا واحدًا على الأقل.');return}
- const items=rows.map(row=>({link:row.querySelector('.item-link').value.trim(),name:row.querySelector('.item-name').value.trim(),quantity:Number(row.querySelector('.item-qty').value),size:row.querySelector('.item-size').value.trim(),color:row.querySelector('.item-color').value.trim(),specs:row.querySelector('.item-specs').value.trim()}));
+ const items=rows.map(row=>({store:row.querySelector('.item-store').value,link:row.querySelector('.item-link').value.trim(),name:row.querySelector('.item-name').value.trim(),quantity:Number(row.querySelector('.item-qty').value),size:row.querySelector('.item-size').value.trim(),color:row.querySelector('.item-color').value.trim(),specs:row.querySelector('.item-specs').value.trim()}));
  if(items.some(x=>!x.link||!x.quantity||x.quantity<1)){toast('تأكد من رابط وكمية كل منتج.');return}
  const button=e.submitter;button.disabled=true;button.textContent='جارٍ إرسال الطلب…';
  const f=Object.fromEntries(new FormData(e.target).entries());
  const itemDetails=items.map((x,i)=>[
   (i+1)+'. '+(x.name||'منتج من تاباو'),
-  'الرابط: '+x.link,
+  'المتجر: '+x.store,\n  'الرابط: '+x.link,
   'الكمية: '+x.quantity,
   'المقاس: '+(x.size||'غير محدد'),
   'اللون: '+(x.color||'غير محدد'),
   'المواصفات: '+(x.specs||'لا توجد'),
  ].join('\n')).join('\n\n');
- const notes='طلب تجميع من تاباو\n\n'+itemDetails+(f.generalNotes?'\n\nملاحظات العميل: '+f.generalNotes:'');
- const payload={category:'تجميع تاباو',product:'تجميع مشتريات من تاباو ('+items.length+' منتجات)',quantity:items.reduce((sum,x)=>sum+x.quantity,0)+' قطعة إجمالاً',quality:'حسب خيارات وروابط المنتجات',destination:f.destination,customer:f.customer,phone:f.phone,notes,status:'طلب جديد'};
+ const notes='طلب تسوق من الصين\n\n'+itemDetails+(f.generalNotes?'\n\nملاحظات العميل: '+f.generalNotes:'');
+ const payload={category:'تسوق من الصين',product:'مشتريات من المتاجر الصينية ('+items.length+' منتجات)',quantity:items.reduce((sum,x)=>sum+x.quantity,0)+' قطعة إجمالاً',quality:'حسب خيارات وروابط المنتجات',destination:f.destination,customer:f.customer,phone:f.phone,notes,status:'طلب جديد'};
  const {error}=await db.from('requests').insert(payload);
- button.disabled=false;button.textContent='إرسال طلب التجميع';
+ button.disabled=false;button.textContent='إرسال طلب التسوق';
  if(error){toast('تعذر إرسال الطلب. حاول مرة أخرى أو تواصل معنا.');console.error(error);return}
- e.target.reset();$('#groupItems').innerHTML='';groupItemCount=0;addGroupItem();toast('وصل طلب التجميع بنجاح. سيتواصل معك فريق VANTERA.');showPage('home');
+ e.target.reset();$('#groupItems').innerHTML='';groupItemCount=0;addGroupItem();toast('وصل طلب التسوق بنجاح. سيتواصل معك فريق VANTERA.');showPage('home');
 });
 $('[data-lang]').forEach(b=>b.addEventListener('click',()=>toast('تفعيل اللغات الثلاث سيكون في مرحلة تطوير الواجهة التالية.')));
 </script>
