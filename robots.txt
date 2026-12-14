@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nasserf14-del.github.io/vantera-website/sitemap.xml
