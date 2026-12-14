@@ -123,6 +123,7 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 <div class="field full"><label>رابط المنتج أو تفاصيل إضافية</label><textarea name="notes" placeholder="الخامة، المقاس، اللون، الاستخدام، رابط أو أي تفاصيل أخرى..."></textarea></div>
 
 </div>
+<div class="field full"><label><input type="checkbox" name="whatsapp_consent" required style="width:auto;margin-left:8px"> أوافق على استلام رسالة واتساب لتأكيد استلام طلبي وإرسال تحديثات حالته. *</label><span class="note">لن نرسل رسائل تسويقية، ويمكنك إلغاء التحديثات لاحقًا بالتواصل معنا.</span></div>
 <div class="actions"><button class="btn navy" type="submit">إرسال طلب التوريد</button><span class="note">سيتم إرسال الطلب إلى قاعدة بيانات VANTERA المركزية.</span></div>
 </form>
 </section>
@@ -140,6 +141,7 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 <div id="groupItems" class="item-list"></div>
 <button class="btn light" type="button" id="addGroupItem">＋ إضافة منتج آخر</button>
 </div>
+<div class="field full"><label><input type="checkbox" name="whatsapp_consent" required style="width:auto;margin-left:8px"> أوافق على استلام رسالة واتساب لتأكيد استلام طلبي وإرسال تحديثات حالته. *</label><span class="note">لن نرسل رسائل تسويقية، ويمكنك إلغاء التحديثات لاحقًا بالتواصل معنا.</span></div>
 <div class="actions"><button class="btn navy" type="submit">إرسال طلب التجميع</button><span class="note">لن نطلب منك تحديد ميزانية. سنتواصل معك بعد مراجعة الروابط والتفاصيل.</span></div>
 </form>
 </section>
@@ -177,6 +179,18 @@ const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_A
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let orders=[];
 function toast(msg){let t=$('#toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',4000)}
+async function requestWhatsAppConfirmation(requestId){
+ try{
+  const {data,error}=await db.functions.invoke('send-whatsapp-confirmation',{body:{request_id:requestId}});
+  if(error){console.warn('VANTERA WhatsApp notification pending setup',error);return 'pending'}
+  return data?.status||'pending';
+ }catch(err){console.warn('VANTERA WhatsApp notification error',err);return 'pending'}
+}
+function requestSuccessMessage(status){
+ if(status==='sent')return 'تم استلام طلبك وأرسلنا لك رسالة تأكيد على واتساب.';
+ if(status==='not_configured')return 'تم استلام طلبك بنجاح. إشعارات واتساب قيد الإعداد، وسنفعّلها قريبًا.';
+ return 'تم استلام طلبك بنجاح. سيصلك تأكيد واتساب بعد اكتمال إعداد الخدمة.';
+}
 function showPage(id){$$('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='admin')checkSession()}
 $$('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
@@ -187,11 +201,13 @@ $('#requestForm').addEventListener('submit',async e=>{
  e.preventDefault(); if(!db){toast('الموقع لم يُربط بقاعدة البيانات بعد.');return}
  const button=e.submitter;button.disabled=true;button.textContent='جارٍ إرسال الطلب…';
  const f=Object.fromEntries(new FormData(e.target).entries());
- const payload={category:f.category,product:f.product,quantity:f.quantity,quality:f.quality,destination:f.destination,customer:f.customer,phone:f.phone,notes:f.notes||'',status:'طلب جديد'};
+ const requestId=crypto.randomUUID();
+ const payload={id:requestId,category:f.category,product:f.product,quantity:f.quantity,quality:f.quality,destination:f.destination,customer:f.customer,phone:f.phone,notes:f.notes||'',whatsapp_consent:f.whatsapp_consent==='on',whatsapp_notification_status:'pending',status:'طلب جديد'};
  const {error}=await db.from('requests').insert(payload);
  button.disabled=false;button.textContent='إرسال طلب التوريد';
  if(error){toast('تعذر إرسال الطلب. حاول مرة أخرى أو تواصل معنا.');console.error(error);return}
- e.target.reset();toast('وصل طلبك بنجاح. سيتواصل معك فريق VANTERA.');showPage('home');
+ const notificationStatus=await requestWhatsAppConfirmation(requestId);
+ e.target.reset();toast(requestSuccessMessage(notificationStatus));showPage('home');
 });
 async function checkSession(){
  if(!db){$('#adminLock').classList.remove('hidden');$('#adminArea').classList.add('hidden');return}
@@ -280,11 +296,13 @@ $('#groupForm').addEventListener('submit',async e=>{
   'المواصفات: '+(x.specs||'لا توجد'),
  ].join('\n')).join('\n\n');
  const notes='طلب تسوق من الصين\n\n'+itemDetails+(f.generalNotes?'\n\nملاحظات العميل: '+f.generalNotes:'');
- const payload={category:'تسوق من الصين',product:'مشتريات من المتاجر الصينية ('+items.length+' منتجات)',quantity:items.reduce((sum,x)=>sum+x.quantity,0)+' قطعة إجمالاً',quality:'حسب خيارات وروابط المنتجات',destination:f.destination,customer:f.customer,phone:f.phone,notes,status:'طلب جديد'};
+ const requestId=crypto.randomUUID();
+ const payload={id:requestId,category:'تسوق من الصين',product:'مشتريات من المتاجر الصينية ('+items.length+' منتجات)',quantity:items.reduce((sum,x)=>sum+x.quantity,0)+' قطعة إجمالاً',quality:'حسب خيارات وروابط المنتجات',destination:f.destination,customer:f.customer,phone:f.phone,notes,whatsapp_consent:f.whatsapp_consent==='on',whatsapp_notification_status:'pending',status:'طلب جديد'};
  const {error}=await db.from('requests').insert(payload);
  button.disabled=false;button.textContent='إرسال طلب التسوق';
  if(error){toast('تعذر إرسال الطلب. حاول مرة أخرى أو تواصل معنا.');console.error(error);return}
- e.target.reset();$('#groupItems').innerHTML='';groupItemCount=0;addGroupItem();toast('وصل طلب التسوق بنجاح. سيتواصل معك فريق VANTERA.');showPage('home');
+ const notificationStatus=await requestWhatsAppConfirmation(requestId);
+ e.target.reset();$('#groupItems').innerHTML='';groupItemCount=0;addGroupItem();toast(requestSuccessMessage(notificationStatus));showPage('home');
 });
 // Language switching is handled by workspace.js.
 </script>
