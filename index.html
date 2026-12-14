@@ -46,7 +46,16 @@ table{width:100%;border-collapse:collapse;font-size:14px;min-width:650px}th,td{t
 footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}footer b{color:var(--gold)}
 .toast{position:fixed;bottom:18px;left:18px;right:18px;max-width:500px;margin:auto;background:#143a2d;color:white;padding:14px 18px;border-radius:12px;display:none;z-index:20}
 .langrow{display:flex;gap:6px}.lang{padding:6px 9px;font-size:12px}
-@media(max-width:760px){.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding:35px 22px}.nav{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}main{padding:18px 13px 50px}}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.category-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:0;overflow:hidden;text-align:right;color:var(--ink);box-shadow:0 5px 18px #10233b0a;transition:transform .2s,border-color .2s}
+.category-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.category-card img{display:block;width:100%;height:165px;object-fit:cover;background:#e9edf2}
+.category-card span{display:block;padding:12px 14px;font-weight:700}
+.item-list{display:grid;gap:12px;margin:12px 0}
+.item-row{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fbfcfd}
+.item-row-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:700}
+.remove-item{border:1px solid #e8caca;background:#fff5f5;color:#a33;border-radius:8px;padding:5px 10px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.category-grid{grid-template-columns:repeat(2,1fr);gap:10px}.category-card img{height:120px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding:35px 22px}.nav{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}main{padding:18px 13px 50px}}
 </style>
 </head>
 <body>
@@ -54,7 +63,7 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 <div class="logo">VANTERA<small>CHINA SOURCING & TRADE</small></div>
 <nav>
 <button class="active" data-page="home">الرئيسية</button>
-<button data-page="request">طلب توريد</button>
+<button data-page="request">طلب توريد</button>\n<button data-page="group">تجميع تاباو</button>
 <button data-page="services">خدماتنا</button>
 <button data-page="admin">لوحة الإدارة</button>
 </nav>
@@ -74,10 +83,14 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 <div class="card"><div class="ico">⇄</div><h3>مقارنة العروض</h3><p>جمع الأسعار والكميات الدنيا والمواصفات لمساعدتك على المقارنة.</p></div>
 <div class="card"><div class="ico">✓</div><h3>تنسيق الجودة</h3><p>تنسيق العينات وخدمات الفحص والمتابعة قبل الشحن.</p></div>
 </div></div>
-<div class="section"><h2>قطاعات التوريد</h2><div class="cards">
-<div class="card"><h3>الأقمشة والمنسوجات</h3><p>أقمشة الثياب والملابس والمنسوجات المنزلية.</p></div>
-<div class="card"><h3>الإلكترونيات والإكسسوارات</h3><p>منتجات وإكسسوارات متنوعة حسب الطلب.</p></div>
-<div class="card"><h3>السيارات والمنزل والصناعة</h3><p>منتجات السيارات والأدوات المنزلية والمنتجات الصناعية.</p></div>
+<div class="section"><h2>تصفح المنتجات حسب القسم</h2><p class="sub">اختر القسم لمشاهدة طلب التوريد وإرسال مواصفات المنتج الذي تبحث عنه.</p>
+<div class="category-grid">
+<button class="category-card" data-category="الإلكترونيات"><img loading="lazy" src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=800&q=80" alt="الإلكترونيات"><span>الإلكترونيات</span></button>
+<button class="category-card" data-category="الملابس والأحذية"><img loading="lazy" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="الملابس والأحذية"><span>الملابس والأحذية</span></button>
+<button class="category-card" data-category="الأقمشة والمنسوجات"><img loading="lazy" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80" alt="الأقمشة والمنسوجات"><span>الأقمشة والمنسوجات</span></button>
+<button class="category-card" data-category="الأدوات المنزلية"><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="الأدوات المنزلية"><span>الأدوات المنزلية</span></button>
+<button class="category-card" data-category="السيارات وقطع الغيار"><img loading="lazy" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80" alt="السيارات وقطع الغيار"><span>السيارات وقطع الغيار</span></button>
+<button class="category-card" data-category="معدات ومنتجات صناعية"><img loading="lazy" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="معدات ومنتجات صناعية"><span>معدات ومنتجات صناعية</span></button>
 </div></div>
 </section>
 <section id="request" class="page hidden">
@@ -87,15 +100,31 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 <div class="field"><label>نوع المنتج *</label><select name="category" required><option value="">اختر التصنيف</option><option>الأقمشة والمنسوجات</option><option>الملابس والأحذية</option><option>الإلكترونيات</option><option>السيارات وقطع الغيار</option><option>الأدوات المنزلية</option><option>معدات ومنتجات صناعية</option><option>منتج آخر</option></select></div>
 <div class="field"><label>اسم المنتج *</label><input name="product" required placeholder="مثلاً: قماش ثياب شتوي"></div>
 <div class="field"><label>الكمية المطلوبة *</label><input name="quantity" required placeholder="مثلاً: 1000 متر أو 500 قطعة"></div>
-<div class="field"><label>الميزانية بالريال السعودي</label><input name="budget" type="number" min="0" placeholder="مثلاً: 15000"></div>
+
 <div class="field"><label>مستوى الجودة</label><select name="quality"><option>اقتصادية</option><option selected>جودة متوسطة</option><option>جودة ممتازة</option><option>حسب مواصفات محددة</option></select></div>
 <div class="field"><label>بلد التسليم *</label><select name="destination" required><option>السعودية</option><option>الإمارات</option><option>الكويت</option><option>قطر</option><option>البحرين</option><option>عُمان</option></select></div>
 <div class="field"><label>الاسم *</label><input name="customer" required></div>
 <div class="field"><label>رقم واتساب مع مفتاح الدولة *</label><input name="phone" required placeholder="+9665xxxxxxxx"></div>
 <div class="field full"><label>رابط المنتج أو تفاصيل إضافية</label><textarea name="notes" placeholder="الخامة، المقاس، اللون، الاستخدام، رابط أو أي تفاصيل أخرى..."></textarea></div>
-<div class="field full"><label>صور المنتج (اختياري)</label><input type="file" name="files" accept="image/*" multiple><div class="note">في هذه النسخة التجريبية لا يتم رفع الصور إلى خادم؛ أرفق روابط الصور أو تفاصيلها في الملاحظات.</div></div>
+
 </div>
 <div class="actions"><button class="btn navy" type="submit">إرسال طلب التوريد</button><span class="note">سيتم إرسال الطلب إلى قاعدة بيانات VANTERA المركزية.</span></div>
+</form>
+</section>
+<section id="group" class="page hidden">
+<h2>تجميع مشتريات تاباو</h2><p class="sub">أرسل روابط المنتجات التي تريدها من Taobao، وأضف المقاسات والألوان والكميات لكل منتج. يمكنك إضافة أكثر من منتج في الطلب الواحد.</p>
+<form id="groupForm" class="panel">
+<div class="formgrid">
+<div class="field"><label>الاسم *</label><input name="customer" required></div>
+<div class="field"><label>رقم واتساب مع مفتاح الدولة *</label><input name="phone" required placeholder="+9665xxxxxxxx"></div>
+<div class="field"><label>بلد التسليم *</label><select name="destination" required><option>السعودية</option><option>الإمارات</option><option>الكويت</option><option>قطر</option><option>البحرين</option><option>عُمان</option></select></div>
+<div class="field"><label>ملاحظات عامة (اختياري)</label><input name="generalNotes" placeholder="أي تعليمات إضافية للطلب"></div>
+</div>
+<div class="section" style="margin-top:22px"><h3>المنتجات المطلوبة</h3><p class="note">ضع رابط كل منتج من تاباو، ثم حدّد المقاس واللون والكمية المطلوبة.</p>
+<div id="groupItems" class="item-list"></div>
+<button class="btn light" type="button" id="addGroupItem">＋ إضافة منتج آخر</button>
+</div>
+<div class="actions"><button class="btn navy" type="submit">إرسال طلب التجميع</button><span class="note">لن نطلب منك تحديد ميزانية. سنتواصل معك بعد مراجعة الروابط والتفاصيل.</span></div>
 </form>
 </section>
 <section id="services" class="page hidden">
@@ -115,7 +144,7 @@ footer{background:var(--navy);color:#dce4ee;padding:28px 20px;text-align:center}
 <div id="adminArea" class="hidden">
 <div class="stats"><div class="stat">إجمالي الطلبات<b id="total">0</b></div><div class="stat">طلبات جديدة<b id="newCount">0</b></div><div class="stat">قيد المتابعة<b id="activeCount">0</b></div></div>
 <div class="actions"><button class="btn navy" id="exportBtn">تصدير CSV</button><button class="btn light" id="logoutBtn">تسجيل الخروج</button></div>
-<div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>رقم</th><th>العميل</th><th>المنتج</th><th>الكمية</th><th>الميزانية</th><th>التواصل</th><th>الحالة</th><th>تحديث</th></tr></thead><tbody id="orders"></tbody></table></div>
+<div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>رقم</th><th>العميل</th><th>المنتج</th><th>الكمية</th><th>التفاصيل</th><th>التواصل</th><th>الحالة</th><th>تحديث</th></tr></thead><tbody id="orders"></tbody></table></div>
 </div>
 </section>
 </main>
@@ -142,7 +171,7 @@ $('#requestForm').addEventListener('submit',async e=>{
  e.preventDefault(); if(!db){toast('الموقع لم يُربط بقاعدة البيانات بعد.');return}
  const button=e.submitter;button.disabled=true;button.textContent='جارٍ إرسال الطلب…';
  const f=Object.fromEntries(new FormData(e.target).entries());
- const payload={category:f.category,product:f.product,quantity:f.quantity,budget:f.budget?Number(f.budget):null,quality:f.quality,destination:f.destination,customer:f.customer,phone:f.phone,notes:f.notes||'',status:'طلب جديد'};
+ const payload={category:f.category,product:f.product,quantity:f.quantity,quality:f.quality,destination:f.destination,customer:f.customer,phone:f.phone,notes:f.notes||'',status:'طلب جديد'};
  const {error}=await db.from('requests').insert(payload);
  button.disabled=false;button.textContent='إرسال طلب التوريد';
  if(error){toast('تعذر إرسال الطلب. حاول مرة أخرى أو تواصل معنا.');console.error(error);return}
@@ -167,11 +196,55 @@ async function render(){
  orders=data||[];
  $('#total').textContent=orders.length;$('#newCount').textContent=orders.filter(x=>x.status==='طلب جديد').length;
  $('#activeCount').textContent=orders.filter(x=>!['طلب جديد','مكتمل','مرفوض'].includes(x.status)).length;
- $('#orders').innerHTML=orders.map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.customer)}<br><small>${esc(o.destination)}</small></td><td>${esc(o.product)}<br><small>${esc(o.category)}</small></td><td>${esc(o.quantity)}</td><td>${esc(o.budget??'—')}</td><td><a href="https://wa.me/${esc(String(o.phone||'').replace(/[^0-9]/g,''))}" target="_blank" rel="noopener">${esc(o.phone)}</a></td><td><span class="tag">${esc(o.status)}</span></td><td><select data-id="${esc(o.id)}" class="status"><option ${o.status==='طلب جديد'?'selected':''}>طلب جديد</option><option ${o.status==='قيد البحث'?'selected':''}>قيد البحث</option><option ${o.status==='تم العثور على موردين'?'selected':''}>تم العثور على موردين</option><option ${o.status==='عرض سعر مرسل'?'selected':''}>عرض سعر مرسل</option><option ${o.status==='مكتمل'?'selected':''}>مكتمل</option><option ${o.status==='مرفوض'?'selected':''}>مرفوض</option></select></td></tr>`).join('');
+ $('#orders').innerHTML=orders.map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.customer)}<br><small>${esc(o.destination)}</small></td><td>${esc(o.product)}<br><small>${esc(o.category)}</small></td><td>${esc(o.quantity)}</td><td><details><summary>عرض التفاصيل</summary><div style="white-space:pre-wrap;min-width:180px">${esc(o.notes||'لا توجد تفاصيل إضافية')}</div></details></td><td><a href="https://wa.me/${esc(String(o.phone||'').replace(/[^0-9]/g,''))}" target="_blank" rel="noopener">${esc(o.phone)}</a></td><td><span class="tag">${esc(o.status)}</span></td><td><select data-id="${esc(o.id)}" class="status"><option ${o.status==='طلب جديد'?'selected':''}>طلب جديد</option><option ${o.status==='قيد البحث'?'selected':''}>قيد البحث</option><option ${o.status==='تم العثور على موردين'?'selected':''}>تم العثور على موردين</option><option ${o.status==='عرض سعر مرسل'?'selected':''}>عرض سعر مرسل</option><option ${o.status==='مكتمل'?'selected':''}>مكتمل</option><option ${o.status==='مرفوض'?'selected':''}>مرفوض</option></select></td></tr>`).join('');
  $$('.status').forEach(el=>el.addEventListener('change',async e=>{const {error}=await db.from('requests').update({status:e.target.value}).eq('id',e.target.dataset.id);if(error)toast('تعذر تحديث الحالة.');else await render()}));
 }
 $('#logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();$('#adminArea').classList.add('hidden');$('#adminLock').classList.remove('hidden');$('#adminPass').value=''});
-$('#exportBtn').addEventListener('click',()=>{let cols=['id','created_at','customer','phone','category','product','quantity','budget','quality','destination','notes','status'];let csv='\uFEFF'+[cols.join(','),...orders.map(o=>cols.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='vantera-orders.csv';a.click();URL.revokeObjectURL(a.href)});
-$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>toast('تفعيل اللغات الثلاث سيكون في مرحلة تطوير الواجهة التالية.')));
+$('#exportBtn').addEventListener('click',()=>{let cols=['id','created_at','customer','phone','category','product','quantity','quality','destination','notes','status'];let csv='\uFEFF'+[cols.join(','),...orders.map(o=>cols.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='vantera-orders.csv';a.click();URL.revokeObjectURL(a.href)});
+$('.category-card').forEach(card=>card.addEventListener('click',()=>{const select=$('#requestForm select[name="category"]');select.value=card.dataset.category;showPage('request')}));
+
+let groupItemCount=0;
+function addGroupItem(){
+ const id=++groupItemCount;
+ const row=document.createElement('div');row.className='item-row';row.dataset.itemId=String(id);
+ row.innerHTML=`<div class="item-row-head"><span>المنتج ${id}</span><button type="button" class="remove-item">حذف المنتج</button></div>
+ <div class="formgrid">
+ <div class="field full"><label>رابط المنتج من تاباو *</label><input type="url" class="item-link" required placeholder="https://item.taobao.com/..."></div>
+ <div class="field"><label>اسم المنتج (اختياري)</label><input class="item-name" placeholder="اسم أو وصف المنتج"></div>
+ <div class="field"><label>الكمية *</label><input class="item-qty" required type="number" min="1" value="1"></div>
+ <div class="field"><label>المقاس</label><input class="item-size" placeholder="مثلاً: L أو 42"></div>
+ <div class="field"><label>اللون</label><input class="item-color" placeholder="مثلاً: أسود"></div>
+ <div class="field full"><label>مواصفات أو خيارات إضافية</label><textarea class="item-specs" placeholder="الخامة، الموديل، رابط لون محدد، ملاحظات البائع..."></textarea></div>
+ </div>`;
+ row.querySelector('.remove-item').addEventListener('click',()=>{row.remove();renumberGroupItems()});
+ $('#groupItems').appendChild(row);renumberGroupItems();
+}
+function renumberGroupItems(){$('#groupItems .item-row').forEach((row,i)=>row.querySelector('.item-row-head span').textContent='المنتج '+(i+1))}
+$('#addGroupItem').addEventListener('click',addGroupItem);
+addGroupItem();
+$('#groupForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!db){toast('الموقع لم يُربط بقاعدة البيانات بعد.');return}
+ const rows=$('#groupItems .item-row');
+ if(!rows.length){toast('أضف منتجًا واحدًا على الأقل.');return}
+ const items=rows.map(row=>({link:row.querySelector('.item-link').value.trim(),name:row.querySelector('.item-name').value.trim(),quantity:Number(row.querySelector('.item-qty').value),size:row.querySelector('.item-size').value.trim(),color:row.querySelector('.item-color').value.trim(),specs:row.querySelector('.item-specs').value.trim()}));
+ if(items.some(x=>!x.link||!x.quantity||x.quantity<1)){toast('تأكد من رابط وكمية كل منتج.');return}
+ const button=e.submitter;button.disabled=true;button.textContent='جارٍ إرسال الطلب…';
+ const f=Object.fromEntries(new FormData(e.target).entries());
+ const itemDetails=items.map((x,i)=>[
+  (i+1)+'. '+(x.name||'منتج من تاباو'),
+  'الرابط: '+x.link,
+  'الكمية: '+x.quantity,
+  'المقاس: '+(x.size||'غير محدد'),
+  'اللون: '+(x.color||'غير محدد'),
+  'المواصفات: '+(x.specs||'لا توجد'),
+ ].join('\n')).join('\n\n');
+ const notes='طلب تجميع من تاباو\n\n'+itemDetails+(f.generalNotes?'\n\nملاحظات العميل: '+f.generalNotes:'');
+ const payload={category:'تجميع تاباو',product:'تجميع مشتريات من تاباو ('+items.length+' منتجات)',quantity:items.reduce((sum,x)=>sum+x.quantity,0)+' قطعة إجمالاً',quality:'حسب خيارات وروابط المنتجات',destination:f.destination,customer:f.customer,phone:f.phone,notes,status:'طلب جديد'};
+ const {error}=await db.from('requests').insert(payload);
+ button.disabled=false;button.textContent='إرسال طلب التجميع';
+ if(error){toast('تعذر إرسال الطلب. حاول مرة أخرى أو تواصل معنا.');console.error(error);return}
+ e.target.reset();$('#groupItems').innerHTML='';groupItemCount=0;addGroupItem();toast('وصل طلب التجميع بنجاح. سيتواصل معك فريق VANTERA.');showPage('home');
+});
+$('[data-lang]').forEach(b=>b.addEventListener('click',()=>toast('تفعيل اللغات الثلاث سيكون في مرحلة تطوير الواجهة التالية.')));
 </script>
 </body></html>
