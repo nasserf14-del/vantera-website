@@ -2,7 +2,7 @@
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const db=window.supabase?.createClient('https://sxjeelaxolfeciwltbow.supabase.co','sb_publishable_j73_VrN1JokHQykhL9Yp8w_qpbZpxk');
+const db=window.vanteraSupabase; // استخدم نفس عميل Supabase وجلسة تسجيل الدخول في index.html
 function token(){const a=new Uint8Array(32);crypto.getRandomValues(a);return btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function errorText(e){return [e?.message,e?.details,e?.hint,e?.code].filter(Boolean).join(' | ')||'خطأ غير معروف'}
 async function requireAdmin(){const {data:{user},error}=await db.auth.getUser();if(error||!user)throw new Error('لا يوجد تسجيل دخول صالح. سجّل الدخول من لوحة الإدارة مرة أخرى.');const {data,error:checkError}=await db.from('vantera_admins').select('user_id').eq('user_id',user.id).maybeSingle();if(checkError)throw checkError;if(!data)throw new Error('الحساب '+user.email+' غير مضاف كمدير في Supabase. الحساب الإداري المسموح حاليًا هو nasser.f14@icloud.com.');return user}
