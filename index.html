@@ -176,6 +176,7 @@ const SUPABASE_URL = 'https://sxjeelaxolfeciwltbow.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_j73_VrN1JokHQykhL9Yp8w_qpbZpxkK';
 const supabaseReady = window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_');
 const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+window.vanteraSupabase = db; // مشاركة نفس جلسة Supabase مع workspace.js
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let orders=[];
 function toast(msg){let t=$('#toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',4000)}
