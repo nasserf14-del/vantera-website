@@ -9,9 +9,56 @@ async function requireAdmin(){const {data:{user},error}=await db.auth.getUser();
 function toast2(s){const t=$('#toast');if(t){t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',3500)}}
 function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));window.scrollTo(0,0)}
 const portal=document.createElement('section');portal.id='customerPortal';portal.className='page hidden';portal.innerHTML='<h2>متابعة طلبك</h2><p class="sub">صفحتك الخاصة لمتابعة الطلب والتواصل مع فريق VANTERA.</p><div id="customerPortalContent" class="panel">جارٍ تحميل الطلب…</div>';document.querySelector('main').appendChild(portal);
+const customerPage=document.createElement('section');customerPage.id='customerAccounts';customerPage.className='page hidden';customerPage.innerHTML='<h2>طلباتي</h2><p class="sub">ادخل برقم جوالك وكلمة المرور لمتابعة طلباتك.</p><div id="customerAuthBox" class="panel"><div class="formgrid"><div class="field"><label>رقم الجوال مع مفتاح الدولة</label><input id="customerPhone" placeholder="+9665xxxxxxxx" autocomplete="tel"></div><div class="field"><label>كلمة المرور (8 أحرف على الأقل)</label><input id="customerPassword" type="password" minlength="8" autocomplete="current-password"></div></div><div class="actions"><button class="btn navy" id="customerLogin">تسجيل الدخول</button><button class="btn light" id="customerSignup">إنشاء حساب جديد</button></div><p class="note">لا توجد رسائل SMS. لا تستخدم كلمة مرورك الخاصة بالبريد أو الحسابات الأخرى.</p></div><div id="customerDashboard" class="panel hidden"></div>';document.querySelector('main').appendChild(customerPage);
+async function customerEmail(phone){return 'c'+String(phone).replace(/[^0-9]/g,'')+'@customers.vantera.app'}
+async function customerLogin(){
+ const phone='+'+$('#customerPhone').value.replace(/[^0-9]/g,'');const password=$('#customerPassword').value;
+ if(!/^\+[1-9][0-9]{7,14}$/.test(phone)||password.length<8){toast2('أدخل رقم الجوال مع مفتاح الدولة وكلمة مرور من 8 أحرف على الأقل.');return}
+ const {error}=await db.auth.signInWithPassword({email:await customerEmail(phone),password});
+ if(error){toast2('تعذر الدخول. تحقق من الرقم وكلمة المرور.');return}
+ await renderCustomerDashboard();
+}
+async function customerSignup(){
+ const phone='+'+$('#customerPhone').value.replace(/[^0-9]/g,'');const password=$('#customerPassword').value;
+ if(!/^\+[1-9][0-9]{7,14}$/.test(phone)||password.length<8){toast2('أدخل رقم الجوال مع مفتاح الدولة وكلمة مرور من 8 أحرف على الأقل.');return}
+ const b=$('#customerSignup');b.disabled=true;b.textContent='جارٍ إنشاء الحساب…';
+ try{
+  const response=await fetch('https://sxjeelaxolfeciwltbow.supabase.co/functions/v1/customer-account-signup',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_j73_VrN1JokHQykhL9Yp8w_qpbZpxkK'},body:JSON.stringify({phone,password})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.success)throw new Error(result.error||'تعذر إنشاء الحساب');
+  const {error}=await db.auth.signInWithPassword({email:await customerEmail(phone),password});
+  if(error)throw error;
+  await renderCustomerDashboard();
+ }catch(e){toast2(e.message||'تعذر إنشاء الحساب.');}
+ finally{b.disabled=false;b.textContent='إنشاء حساب جديد'}
+}
+async function renderCustomerDashboard(){
+ const {data:{user}}=await db.auth.getUser();
+ const box=$('#customerAuthBox'),dash=$('#customerDashboard');box.classList.add('hidden');dash.classList.remove('hidden');dash.innerHTML='<p>جارٍ تحميل طلباتك…</p>';
+ const {data,error}=await db.rpc('list_my_customer_requests');
+ if(error){dash.innerHTML='<p>تعذر تحميل الطلبات: '+esc(error.message)+'</p>';return}
+ dash.innerHTML='<div class="actions"><b>طلباتك المسجلة</b><button class="btn light" id="customerLogout">تسجيل الخروج</button></div>'+(data||[]).length?'<div class="item-list">'+(data||[]).map(r=>'<div class="card"><b>'+esc(r.product)+'</b><p>'+esc(r.quantity)+' · '+esc(r.destination)+'</p><p><span class="tag">'+esc(r.status)+'</span></p><button class="btn navy" data-customer-request="'+esc(r.id)+'">عرض التفاصيل</button></div>').join('')+'</div>':'<p>لا توجد طلبات مرتبطة بحسابك حتى الآن.</p>';
+ $('#customerLogout').onclick=async()=>{await db.auth.signOut();dash.classList.add('hidden');box.classList.remove('hidden');};
+ dash.querySelectorAll('[data-customer-request]').forEach(b=>b.onclick=()=>loadMyRequest(b.dataset.customerRequest));
+}
+async function loadMyRequest(id){
+ const dash=$('#customerDashboard');dash.innerHTML='<p>جارٍ تحميل الطلب…</p>';
+ const {data,error}=await db.rpc('get_my_customer_request',{p_request_id:id});
+ if(error||!data){dash.innerHTML='<p>تعذر فتح الطلب.</p><button class="btn light" id="backCustomerList">رجوع لطلباتي</button>';$('#backCustomerList').onclick=renderCustomerDashboard;return}
+ const r=data.request;
+ dash.innerHTML='<button class="btn light" id="backCustomerList">رجوع لطلباتي</button><h3>'+esc(r.product)+'</h3><p>الحالة: <span class="tag">'+esc(r.status)+'</span></p><form id="customerEdit" class="formgrid"><div class="field"><label>المنتج</label><input name="product" required value="'+esc(r.product)+'"></div><div class="field"><label>الكمية</label><input name="quantity" required value="'+esc(r.quantity)+'"></div><div class="field"><label>الجودة</label><input name="quality" value="'+esc(r.quality||'')+'"></div><div class="field"><label>وجهة التسليم</label><input name="destination" required value="'+esc(r.destination)+'"></div><div class="field full"><label>ملاحظات</label><textarea name="notes">'+esc(r.notes||'')+'</textarea></div><button class="btn navy" type="submit">حفظ التعديلات</button></form><h3>ملفات الطلب</h3>'+(data.files||[]).map(f=>'<p>'+esc(f.file_name)+' · '+(f.customer_url?'<a href="'+esc(f.customer_url)+'" target="_blank" rel="noopener">فتح الملف</a>':'')+'</p>').join('')+'<h3>تحديثات الطلب</h3>'+(data.events||[]).map(e=>'<div class="card" style="margin:7px 0"><b>'+esc(e.status||e.event_type)+'</b><p>'+esc(e.note||'')+'</p></div>').join('')+'<h3>المحادثة</h3><div>'+(data.messages||[]).map(m=>'<div class="card" style="margin:7px 0"><b>'+(m.sender_role==='admin'?'فريق VANTERA':'أنت')+'</b><p>'+esc(m.body)+'</p></div>').join('')+'</div><form id="customerReply"><textarea name="body" required maxlength="10000" placeholder="اكتب رسالتك لفريق VANTERA"></textarea><button class="btn navy" style="margin-top:8px">إرسال</button></form>';
+ $('#backCustomerList').onclick=renderCustomerDashboard;
+ $('#customerEdit').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target).entries());const {data:ok,error}=await db.rpc('update_my_customer_request',{p_request_id:id,p_product:v.product,p_quantity:v.quantity,p_quality:v.quality,p_destination:v.destination,p_notes:v.notes});if(error||!ok){toast2('تعذر حفظ التعديلات. قد يكون الطلب مغلقًا.');return}toast2('تم حفظ التعديلات');await loadMyRequest(id)};
+ $('#customerReply').onsubmit=async e=>{e.preventDefault();const body=new FormData(e.target).get('body');const {data:ok,error}=await db.rpc('send_my_customer_request_message',{p_request_id:id,p_body:body});if(error||!ok){toast2('تعذر إرسال الرسالة');return}await loadMyRequest(id)};
+}
+$('#customerLogin').addEventListener('click',customerLogin);$('#customerSignup').addEventListener('click',customerSignup);
+const customerNav=document.querySelector('nav');if(customerNav){const nb=document.createElement('button');nb.dataset.page='customerAccounts';nb.textContent='طلباتي';customerNav.insertBefore(nb,customerNav.querySelector('[data-page="admin"]'));nb.addEventListener('click',()=>{page('customerAccounts');renderCustomerDashboardIfSignedIn()})}
+async function renderCustomerDashboardIfSignedIn(){const {data:{session}}=await db.auth.getSession();if(session)await renderCustomerDashboard()}
+
 const adminPanel=document.createElement('div');adminPanel.id='requestWorkspace';adminPanel.className='panel hidden';adminPanel.style.marginTop='18px';const adminSection=$('#admin');if(adminSection)adminSection.appendChild(adminPanel);
 async function createRequest(payload){const t=token();const {data,error}=await db.rpc('create_customer_request',{p_payload:payload,p_token:t});if(error)throw error;return {token:t,requestId:data}}
 async function loadPortal(t){
+  if(db){const {data:{session}}=await db.auth.getSession();if(session)await db.rpc('claim_my_customer_request',{p_token:t});}
  page('customerPortal');history.replaceState(null,'',portalLink(t));const root=$('#customerPortalContent');root.innerHTML='جارٍ تحميل الطلب…';
  const {data,error}=await db.rpc('get_customer_request',{p_token:t});if(error||!data){root.innerHTML='<h3>تعذر العثور على الطلب</h3><p>تحقق من رابط المتابعة.</p>';return}
  const r=data.request;
