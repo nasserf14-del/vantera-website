@@ -9,14 +9,14 @@ async function requireAdmin(){const {data:{user},error}=await db.auth.getUser();
 function toast2(s){const t=$('#toast');if(t){t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',3500)}}
 function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));window.scrollTo(0,0)}
 const portal=document.createElement('section');portal.id='customerPortal';portal.className='page hidden';portal.innerHTML='<h2>متابعة طلبك</h2><p class="sub">صفحتك الخاصة لمتابعة الطلب والتواصل مع فريق VANTERA.</p><div id="customerPortalContent" class="panel">جارٍ تحميل الطلب…</div>';document.querySelector('main').appendChild(portal);
-const customerPage=document.createElement('section');customerPage.id='customerAccounts';customerPage.className='page hidden';customerPage.innerHTML='<h2>طلباتي</h2><p class="sub">ادخل برقم جوالك وكلمة المرور لمتابعة طلباتك.</p><div id="customerAuthBox" class="panel"><div class="formgrid"><div class="field"><label>رقم الجوال مع مفتاح الدولة</label><input id="customerPhone" placeholder="+9665xxxxxxxx" autocomplete="tel"></div><div class="field"><label>كلمة المرور (8 أحرف على الأقل)</label><input id="customerPassword" type="password" minlength="8" autocomplete="current-password"></div></div><div class="actions"><button class="btn navy" id="customerLogin">تسجيل الدخول</button><button class="btn light" id="customerSignup">إنشاء حساب جديد</button></div><p class="note">لا توجد رسائل SMS. لا تستخدم كلمة مرورك الخاصة بالبريد أو الحسابات الأخرى.</p></div><div id="customerDashboard" class="panel hidden"></div>';document.querySelector('main').appendChild(customerPage);
+const customerPage=document.createElement('section');customerPage.id='customerAccounts';customerPage.className='page hidden';customerPage.innerHTML='<h2>حساب العميل</h2><p class="sub">أنشئ حسابًا جديدًا أو سجّل الدخول بحسابك للمتابعة وإرسال الطلبات.</p><div id="customerAuthBox" class="panel"><div class="actions" style="margin-top:0;margin-bottom:18px"><button type="button" class="btn navy" id="customerLoginTab">لدي حساب — تسجيل الدخول</button><button type="button" class="btn light" id="customerSignupTab">حساب جديد</button></div><div class="formgrid"><div class="field full"><label>رقم الجوال مع مفتاح الدولة</label><input id="customerPhone" placeholder="+9665xxxxxxxx" autocomplete="tel"></div><div class="field full"><label>كلمة المرور (8 أحرف على الأقل)</label><input id="customerPassword" type="password" minlength="8" autocomplete="current-password"></div></div><div class="actions"><button class="btn navy" id="customerLogin">تسجيل الدخول</button><button class="btn navy hidden" id="customerSignup">إنشاء الحساب</button></div><p class="note">استخدم رقم الجوال نفسه دائمًا. لا توجد رسائل SMS حاليًا. لا تستخدم كلمة مرورك الخاصة بالبريد أو الحسابات الأخرى.</p></div><div id="customerDashboard" class="panel hidden"></div>';document.querySelector('main').appendChild(customerPage);
 async function customerEmail(phone){return 'c'+String(phone).replace(/[^0-9]/g,'')+'@customers.vantera.app'}
 async function customerLogin(){
  const phone='+'+$('#customerPhone').value.replace(/[^0-9]/g,'');const password=$('#customerPassword').value;
  if(!/^\+[1-9][0-9]{7,14}$/.test(phone)||password.length<8){toast2('أدخل رقم الجوال مع مفتاح الدولة وكلمة مرور من 8 أحرف على الأقل.');return}
  const {error}=await db.auth.signInWithPassword({email:await customerEmail(phone),password});
  if(error){toast2('تعذر الدخول. تحقق من الرقم وكلمة المرور.');return}
- await renderCustomerDashboard();
+ if(customerNextPage){const target=customerNextPage;customerNextPage=null;page(target)}else await renderCustomerDashboard();
 }
 async function customerSignup(){
  const phone='+'+$('#customerPhone').value.replace(/[^0-9]/g,'');const password=$('#customerPassword').value;
@@ -28,7 +28,7 @@ async function customerSignup(){
   if(!response.ok||!result.success)throw new Error(result.error||'تعذر إنشاء الحساب');
   const {error}=await db.auth.signInWithPassword({email:await customerEmail(phone),password});
   if(error)throw error;
-  await renderCustomerDashboard();
+  if(customerNextPage){const target=customerNextPage;customerNextPage=null;page(target)}else await renderCustomerDashboard();
  }catch(e){toast2(e.message||'تعذر إنشاء الحساب.');}
  finally{b.disabled=false;b.textContent='إنشاء حساب جديد'}
 }
@@ -53,7 +53,28 @@ return}
  $('#customerEdit').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target).entries());const {data:ok,error}=await db.rpc('update_my_customer_request',{p_request_id:id,p_product:v.product,p_quantity:v.quantity,p_quality:v.quality,p_destination:v.destination,p_notes:v.notes});if(error||!ok){toast2('تعذر حفظ التعديلات. قد يكون الطلب مغلقًا.');return}toast2('تم حفظ التعديلات');await loadMyRequest(id)};
  $('#customerReply').onsubmit=async e=>{e.preventDefault();const body=new FormData(e.target).get('body');const {data:ok,error}=await db.rpc('send_my_customer_request_message',{p_request_id:id,p_body:body});if(error||!ok){toast2('تعذر إرسال الرسالة');return}await loadMyRequest(id)};
 }
+let customerNextPage=null;
+function setCustomerAuthMode(mode){
+ const login=mode==='login';
+ $('#customerLogin').classList.toggle('hidden',!login);$('#customerSignup').classList.toggle('hidden',login);
+ $('#customerLoginTab').className='btn '+(login?'navy':'light');$('#customerSignupTab').className='btn '+(!login?'navy':'light');
+ $('#customerPassword').setAttribute('autocomplete',login?'current-password':'new-password');
+}
+$('#customerLoginTab').addEventListener('click',()=>setCustomerAuthMode('login'));
+$('#customerSignupTab').addEventListener('click',()=>setCustomerAuthMode('signup'));
 $('#customerLogin').addEventListener('click',customerLogin);$('#customerSignup').addEventListener('click',customerSignup);
+setCustomerAuthMode('login');
+function openCustomerGate(destination){
+ customerNextPage=destination||null;page('customerAccounts');
+ db.auth.getSession().then(({data:{session}})=>{if(session){if(customerNextPage){const target=customerNextPage;customerNextPage=null;page(target)}else renderCustomerDashboard()}});
+}
+document.addEventListener('click',e=>{
+ const nav=e.target.closest('[data-page="request"],[data-page="group"],[data-go="request"],[data-go="group"]');
+ if(!nav)return;
+ const destination=nav.dataset.page||nav.dataset.go;
+ if(!db)return;
+ db.auth.getSession().then(({data:{session}})=>{if(!session){e.preventDefault();e.stopImmediatePropagation();openCustomerGate(destination)}});
+},true);
 const customerNav=document.querySelector('nav');if(customerNav){const nb=document.createElement('button');nb.dataset.page='customerAccounts';nb.textContent='طلباتي';customerNav.insertBefore(nb,customerNav.querySelector('[data-page="admin"]'));nb.addEventListener('click',()=>{page('customerAccounts');renderCustomerDashboardIfSignedIn()})}
 async function renderCustomerDashboardIfSignedIn(){const {data:{session}}=await db.auth.getSession();if(session)await renderCustomerDashboard()}
 
