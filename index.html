@@ -227,8 +227,24 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function setConnectionNote(){if(!supabaseReady)$('#connectionNote').textContent='لم يتم ربط قاعدة البيانات بعد. أكمل خطوات ملف SETUP_AR.md ثم أضف رابط المشروع والمفتاح العام هنا.';else $('#connectionNote').textContent='اتصال قاعدة البيانات جاهز.'}
 setConnectionNote();
+async function requireCustomerBeforeSubmit(form){
+ if(!db){toast('تعذر الاتصال بقاعدة البيانات.');return false}
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){toast('لإرسال الطلب، أنشئ حسابك أو سجّل الدخول أولاً من قائمة «طلباتي».');showPage('customerAccounts');return false}
+ const email=session.user?.email||'';
+ const match=email.match(/^c([0-9]+)@customers\\.vantera\\.app$/i);
+ if(match){
+  const phoneInput=form.querySelector('[name="phone"]');
+  const accountPhone='+'+match[1];
+  if(phoneInput&&!phoneInput.value.trim())phoneInput.value=accountPhone;
+  if(phoneInput&&('+'+phoneInput.value.replace(/[^0-9]/g,''))!==accountPhone){
+   toast('استخدم رقم الجوال نفسه المسجل في حسابك.');return false;
+  }
+ }
+ return true;
+}
 $('#requestForm').addEventListener('submit',async e=>{
- e.preventDefault(); if(!db){toast('الموقع لم يُربط بقاعدة البيانات بعد.');return}
+ e.preventDefault(); if(!(await requireCustomerBeforeSubmit(e.target)))return; if(!db){toast('الموقع لم يُربط بقاعدة البيانات بعد.');return}
  const button=e.submitter;button.disabled=true;button.textContent='جارٍ إرسال الطلب…';
  const f=Object.fromEntries(new FormData(e.target).entries());
  const requestId=crypto.randomUUID();
@@ -309,7 +325,7 @@ function renumberGroupItems(){$$('#groupItems .item-row').forEach((row,i)=>row.q
 $('#addGroupItem').addEventListener('click',addGroupItem);
 addGroupItem();
 $('#groupForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!db){toast('الموقع لم يُربط بقاعدة البيانات بعد.');return}
+ e.preventDefault();if(!(await requireCustomerBeforeSubmit(e.target)))return;if(!db){toast('الموقع لم يُربط بقاعدة البيانات بعد.');return}
  const rows=$$('#groupItems .item-row');
  if(!rows.length){toast('أضف منتجًا واحدًا على الأقل.');return}
  const items=rows.map(row=>({store:row.querySelector('.item-store').value,link:row.querySelector('.item-link').value.trim(),name:row.querySelector('.item-name').value.trim(),quantity:Number(row.querySelector('.item-qty').value),size:row.querySelector('.item-size').value.trim(),color:row.querySelector('.item-color').value.trim(),specs:row.querySelector('.item-specs').value.trim()}));
