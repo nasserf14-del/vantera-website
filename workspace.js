@@ -10,7 +10,7 @@ function toast2(s){const t=$('#toast');if(t){t.textContent=s;t.style.display='bl
 function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));window.scrollTo(0,0)}
 const portal=document.createElement('section');portal.id='customerPortal';portal.className='page hidden';portal.innerHTML='<h2>متابعة طلبك</h2><p class="sub">صفحتك الخاصة لمتابعة الطلب والتواصل مع فريق VANTERA.</p><div id="customerPortalContent" class="panel">جارٍ تحميل الطلب…</div>';document.querySelector('main').appendChild(portal);
 const adminPanel=document.createElement('div');adminPanel.id='requestWorkspace';adminPanel.className='panel hidden';adminPanel.style.marginTop='18px';const adminSection=$('#admin');if(adminSection)adminSection.appendChild(adminPanel);
-async function createRequest(payload){const t=token();const {data,error}=await db.rpc('create_customer_request',{p_payload:payload,p_token:t});if(error)throw error;return t}
+async function createRequest(payload){const t=token();const {data,error}=await db.rpc('create_customer_request',{p_payload:payload,p_token:t});if(error)throw error;return {token:t,requestId:data}}
 async function loadPortal(t){
  page('customerPortal');history.replaceState(null,'',portalLink(t));const root=$('#customerPortalContent');root.innerHTML='جارٍ تحميل الطلب…';
  const {data,error}=await db.rpc('get_customer_request',{p_token:t});if(error||!data){root.innerHTML='<h3>تعذر العثور على الطلب</h3><p>تحقق من رابط المتابعة.</p>';return}
@@ -23,8 +23,8 @@ function interceptForm(id,makePayload,successText){
  const form=$(id);if(!form)return;
  form.addEventListener('submit',async e=>{e.preventDefault();e.stopImmediatePropagation();if(!db){toast2('تعذر الاتصال بقاعدة البيانات.');return}
  const button=e.submitter;if(button){button.disabled=true;button.textContent='جارٍ الإرسال…'}
- try{const payload=makePayload(form);const t=await createRequest(payload);const link=portalLink(t);if(button){button.disabled=false;button.textContent=successText}
- form.reset();const root=$('#customerPortalContent');root.innerHTML='<h3>تم استلام طلبك بنجاح</h3><p>هذا رابطك الخاص. احتفظ به للعودة إلى الطلب ومراسلتنا من داخل الموقع.</p><p><a href="'+link+'">فتح متابعة الطلب</a></p><button id="copyPortalLink" class="btn navy">نسخ رابط المتابعة</button>';$('#copyPortalLink').onclick=()=>navigator.clipboard.writeText(link);await loadPortal(t);
+ try{const payload=makePayload(form);const created=await createRequest(payload);const t=created.token;let uploadWarning='';if(id==='#requestForm'){const files=Array.from(form.querySelector('input[name="attachments"]')?.files||[]);for(const file of files){if(file.size>20*1024*1024)throw new Error('حجم الملف '+file.name+' يتجاوز 20 ميجابايت');const response=await fetch('https://sxjeelaxolfeciwltbow.supabase.co/functions/v1/upload-customer-attachment',{method:'POST',headers:{'apikey':'sb_publishable_j73_VrN1JokHQykhL9Yp8w_qpbZpxkK','x-request-token':t,'x-file-name':file.name,'content-type':file.type},body:file});const result=await response.json().catch(()=>({}));if(!response.ok||!result.success){uploadWarning='تم استلام الطلب، لكن تعذر رفع أحد المرفقات: '+(result.error||file.name);break}}}const link=portalLink(t);if(button){button.disabled=false;button.textContent=successText}
+ form.reset();const root=$('#customerPortalContent');root.innerHTML='<h3>تم استلام طلبك بنجاح</h3><p>هذا رابطك الخاص. احتفظ به للعودة إلى الطلب ومراسلتنا من داخل الموقع.</p>'+(uploadWarning?'<p style="color:#a33">'+esc(uploadWarning)+'</p>':'')+'<p><a href="'+link+'">فتح متابعة الطلب</a></p><button id="copyPortalLink" class="btn navy">نسخ رابط المتابعة</button>';$('#copyPortalLink').onclick=()=>navigator.clipboard.writeText(link);await loadPortal(t);if(uploadWarning)toast2(uploadWarning);
  }catch(err){if(button){button.disabled=false;button.textContent=successText}toast2('تعذر إرسال الطلب: '+(err.message||''));console.error(err)}
  },true);
 }
