@@ -37,7 +37,7 @@ async function renderCustomerDashboard(){
  const box=$('#customerAuthBox'),dash=$('#customerDashboard');box.classList.add('hidden');dash.classList.remove('hidden');dash.innerHTML='<p>جارٍ تحميل طلباتك…</p>';
  const {data,error}=await db.rpc('list_my_customer_requests');
  if(error){dash.innerHTML='<p>تعذر تحميل الطلبات: '+esc(error.message)+'</p>';return}
- dash.innerHTML='<div class="actions"><b>طلباتك المسجلة</b><button class="btn light" id="customerLogout">تسجيل الخروج</button></div>'+(data||[]).length?'<div class="item-list">'+(data||[]).map(r=>'<div class="card"><b>'+esc(r.product)+'</b><p>'+esc(r.quantity)+' · '+esc(r.destination)+'</p><p><span class="tag">'+esc(r.status)+'</span></p><button class="btn navy" data-customer-request="'+esc(r.id)+'">عرض التفاصيل</button></div>').join('')+'</div>':'<p>لا توجد طلبات مرتبطة بحسابك حتى الآن.</p>';
+ const rows=data||[];dash.innerHTML='<div class="actions"><b>طلباتك المسجلة</b><button class="btn light" id="customerLogout">تسجيل الخروج</button></div>'+(rows.length?'<div class="item-list">'+rows.map(r=>'<div class="card"><b>'+esc(r.product)+'</b><p>'+esc(r.quantity)+' · '+esc(r.destination)+'</p><p><span class="tag">'+esc(r.status)+'</span></p><button class="btn navy" data-customer-request="'+esc(r.id)+'">عرض التفاصيل</button></div>').join('')+'</div>':'<p>لا توجد طلبات مرتبطة بحسابك حتى الآن.</p>');
  $('#customerLogout').onclick=async()=>{await db.auth.signOut();dash.classList.add('hidden');box.classList.remove('hidden');};
  dash.querySelectorAll('[data-customer-request]').forEach(b=>b.onclick=()=>loadMyRequest(b.dataset.customerRequest));
 }
