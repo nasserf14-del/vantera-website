@@ -70,10 +70,12 @@ function openCustomerGate(destination){
 }
 document.addEventListener('click',e=>{
  const nav=e.target.closest('[data-page="request"],[data-page="group"],[data-go="request"],[data-go="group"]');
- if(!nav)return;
+ if(!nav||!db)return;
  const destination=nav.dataset.page||nav.dataset.go;
- if(!db)return;
- db.auth.getSession().then(({data:{session}})=>{if(!session){e.preventDefault();e.stopImmediatePropagation();openCustomerGate(destination)}});
+ e.preventDefault();e.stopImmediatePropagation();
+ db.auth.getSession().then(({data:{session}})=>{
+  if(session)page(destination);else openCustomerGate(destination);
+ }).catch(()=>openCustomerGate(destination));
 },true);
 const customerNav=document.querySelector('nav');if(customerNav){const nb=document.createElement('button');nb.dataset.page='customerAccounts';nb.textContent='طلباتي';customerNav.insertBefore(nb,customerNav.querySelector('[data-page="admin"]'));nb.addEventListener('click',()=>{page('customerAccounts');renderCustomerDashboardIfSignedIn()})}
 async function renderCustomerDashboardIfSignedIn(){const {data:{session}}=await db.auth.getSession();if(session)await renderCustomerDashboard()}
